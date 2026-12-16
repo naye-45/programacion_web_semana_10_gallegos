@@ -5,6 +5,20 @@
 // Si responde a tiempo, devuelve el JSON.
 
 export async function pedirConLimite(url, ms) {
-  const respuesta = await fetch(url);
-  return respuesta.json();
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => {
+    controller.abort();
+  }, ms);
+
+  try {
+    const respuesta = await fetch(url, { signal: controller.signal });
+
+    if (!respuesta.ok) {
+      throw new Error(`Error HTTP ${respuesta.status}`);
+    }
+
+    return await respuesta.json();
+  } finally {
+    clearTimeout(timeoutId);
+  }
 }
