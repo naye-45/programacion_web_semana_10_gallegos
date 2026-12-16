@@ -8,5 +8,13 @@ export async function cargarSeguro(tarea) {
     const datos = await tarea();
     return { ok: true, datos };
   } catch (error) {
+    const mensaje =
+      error instanceof Error
+        ? error.message
+        : typeof error === "string"
+          ? error
+          : "Ocurrió un error inesperado";
+
+    return { ok: false, mensaje };
   }
 }
