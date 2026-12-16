@@ -5,7 +5,9 @@
 
 export async function conIndicador(tarea, ui) {
   ui.cargando = true;
-  const resultado = await tarea();
-  ui.cargando = false;
-  return resultado;
+  try {
+    return await tarea();
+  } finally {
+    ui.cargando = false;
+  }
 }
